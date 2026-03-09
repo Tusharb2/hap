@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday! 🎈</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a1a2e, #16213e);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #message {
+            text-align: center;
+            color: #fff;
+            z-index: 10;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        h1 { font-size: 4rem; margin: 0; color: #ffeb3b; }
+        p { font-size: 1.5rem; color: #00d4ff; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: float Up 6s linear forwards;
+        }
+
+        .balloon::before {
+            content: "▲";
+            position: absolute;
+            bottom: -10px;
+            left: 22px;
+            font-size: 12px;
+            color: inherit;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-120vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="message">
+        <h1>HAPPY BIRTHDAY!</h1>
+        <p>Wishing you a day full of magic and cake! 🎂</p>
+    </div>
+
+    <script>
+        function createBalloon() {
+            const colors = ['#ff5e57', '#ffdd59', '#485460', '#05c46b', '#8e44ad', '#3498db'];
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            
+            // Random styling
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const left = Math.floor(Math.random() * 100);
+            const duration = 5 + Math.random() * 5;
+            const size = 40 + Math.random() * 40;
+
+            balloon.style.left = left + 'vw';
+            balloon.style.backgroundColor = color;
+            balloon.style.color = color; // For the little triangle
+            balloon.style.width = size + 'px';
+            balloon.style.height = (size * 1.3) + 'px';
+            balloon.style.animationDuration = duration + 's';
+
+            document.body.appendChild(balloon);
+
+            // Clean up memory
+            setTimeout(() => {
+                balloon.remove();
+            }, duration * 1000);
+        }
+
+        // Release a balloon every 300ms
+        setInterval(createBalloon, 300);
+    </script>
+</body>
+</html>
